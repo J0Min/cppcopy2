@@ -58,26 +58,31 @@ void Player::GainExp(int amount)
 void Player::Loot(int count)
 {
     cout << "\n[System] Looting Items...\n";
-
+    string str_item[] = {"Gold", "Healing Potion", "Weapon", "Armor"};
     // count개 아이템을 vector에 추가
     for (int i = 0; i < count; i++)
     {
         // 랜덤 숫자 1개씩 인벤토리에 벡터에 넣음
-        inventory.push_back(rand() % 4 + 1);
+        inventory.push_back(new Item(str_item[rand() % 4]));
         
         // 인벤토리 출력
         cout << "==================================================\n";
         cout << "||" << left << setw(46) << "          INVENTORY" << "||\n";
         cout << "==================================================\n";
+        
+    }
+    
+    for (string s: str_item)
+    {
+        int amount = 0;
         for (int i = 0; i < inventory.size(); i++)
         {
-            string itemName;
-            if (inventory[i] == 1) itemName = "Gold";
-            else if (inventory[i] == 2) itemName = "Healing Potion";
-            else if (inventory[i] == 3) itemName = "Weapon";
-            else if (inventory[i] == 4) itemName = "Armor";
-            else itemName = "None";
-            cout << " > Slot " << i << " < [" << itemName<<"]\n";
+            if (inventory[i]->getName() == s)
+            {
+                amount++;
+            }
         }
+        if (amount > 0)
+        cout << s << '\t' <<amount<<endl;
     }
 }

@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include "Character.h"
+#include "Item.h"
+
 using namespace std;
 
 // Character 클래스를 상속 받은 Player 클래스
@@ -17,7 +19,7 @@ private:
 	int exp, expToNextLevel;
 	
 	// 인벤토리
-	vector<int> inventory;
+	vector<Item*> inventory;
 	
 public:
 	// 생성자
