@@ -11,7 +11,7 @@ private:
 		
 public:
     Monster(const string& name, int str, int dex, int vit, int eng, int expReward, int lv = 1);
-    
+    virtual ~Monster();
     string GetName() const { return name; }
     int GetExpReward() const { return expReward; }
     
