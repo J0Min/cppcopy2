@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 #include <string>
 #include <cstdlib> 
 #include <iomanip>
@@ -12,7 +12,10 @@
 #include "Sorceress.h"
 using namespace std;
 
+
+
 int main()
+	
 {
 	string userName;
 	string charactorClass;
@@ -129,17 +132,41 @@ int main()
 	system("pause"); // 상태창 확인 대기
 	system("cls");   // 화면 지우기
 
+	int chooseDungeon;
+	cout<<"던전을 선택하세요.\n"<<"1. 황무지\t 2. 황야\n";
+	cin>>chooseDungeon;
+	vector<Monster*> monsters;
+	if (chooseDungeon == 1)
+	{
+		monsters = {
+			new Monster("Goblin", 50, 0 ,15 ,0 ,50),
+			new FireGoblin("FireGoblin", 50, 0 ,15 ,0 ,50),
+			new Monster("Skeleton", 60, 0 ,20 ,0 ,50)
+		};
+	}else if (chooseDungeon == 2)
+	{
+		monsters = {
+			new Monster("Wraith", 50, 0 ,25 ,0 ,50),
+			new Monster("Ghoul", 70, 0 ,35 ,0 ,120),
+			new Monster("Andariel", 200, 0 ,150 ,0 ,500),
+		};
+	}
+	
+	
+	
 	// 3. 전투 시스템 UI
 	int pendingExp = 0;
-	vector<Monster*> monsters = {
-		new Monster("Goblin", 50, 0 ,15 ,0 ,50),
-		new FireGoblin("FireGoblin", 50, 0 ,15 ,0 ,50),
-		new Monster("Skeleton", 60, 0 ,20 ,0 ,50),
-		new Monster("Wraith", 50, 0 ,25 ,0 ,50),
-		new Monster("Ghoul", 70, 0 ,35 ,0 ,120),
-		new Monster("Andariel", 200, 0 ,150 ,0 ,500),
-	};
-	
+	// vector<Monster*> monsters = {
+	// 	new Monster("Goblin", 50, 0 ,15 ,0 ,50),
+	// 	new FireGoblin("FireGoblin", 50, 0 ,15 ,0 ,50),
+	// 	new Monster("Skeleton", 60, 0 ,20 ,0 ,50)
+	// };
+	//
+	// vector<Monster*> monsters02 = {
+	// 	new Monster("Wraith", 50, 0 ,25 ,0 ,50),
+	// 	new Monster("Ghoul", 70, 0 ,35 ,0 ,120),
+	// 	new Monster("Andariel", 200, 0 ,150 ,0 ,500),
+	// };
 	for (Monster* monster : monsters)
 	{
 		if (!player.isAlive()) break;
